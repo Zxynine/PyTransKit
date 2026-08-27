@@ -15,8 +15,7 @@ import numpy as np
 import numpy.linalg as LA
 import multiprocessing as mp
 
-from pytranskit.optrans.continuous.radonscdt import RadonSCDT
-from pytranskit.optrans.continuous.transforms import RadonCDT_Engine
+from pytranskit.backend.transforms import RadonCDT_Engine
 
 eps = 1e-6
 x0_range = [0, 1]
@@ -148,7 +147,7 @@ class RSCDT_NS:
         template=np.ones_like(I0)
         # RSCDT=RadonSCDT()
         # Ihat,ref,mpos_all,mneg_all,rad1=RSCDT.forward( x0_range, template, x_range, I0, rm_edge=False)
-        Ihat, _ = RadonCDT_Engine.Foward(x0_range, template, x_range, I0)
+        Ihat, _ = RadonCDT_Engine.Forward(x0_range, template, x_range, I0)
         return Ihat
     
     def fun_rscdt_batch(self, data):

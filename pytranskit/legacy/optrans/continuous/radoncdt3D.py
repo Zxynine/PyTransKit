@@ -8,6 +8,7 @@ from .base import BaseTransform
 from .cdt import CDT
 from ..utils import check_array, assert_equal_shape
 from ..utils import signal_to_pdf
+from pytranskit.backend.transforms import CDT_Engine
 
 
 

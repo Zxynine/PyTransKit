@@ -12,10 +12,8 @@ import jax.numpy as jnp
 
 
 
-
-
 @jax.jit
-def _vmapinterp(x, xp, fp): return jax.vmap(jnp.interp, in_axes=(0, 0, 0))(x,xp,fp)
+def _vmapinterp(x, xp, fp): return jax.vmap(lambda _x, _xp, _fp: jnp.interp(_x, _xp, _fp))(x, xp, fp)
 @jax.jit
 def _trapcumsum(sig, delta=1): return jnp.cumulative_sum((0.5*(sig[...,:-1]+sig[...,1:])*delta), axis=-1, include_initial=True)
 @jax.jit
@@ -26,15 +24,18 @@ def _trapcumint(ysig, xsig): return jnp.cumulative_sum((0.5*(ysig[...,:-1]+ysig[
 @jax.jit
 def _cdf(xsig, ysig):
     """Calculates a normalized cumulative distribution function via trapezoidal integration."""
-    cumsum = _trapcumint(ysig, xsig)
-    mass = cumsum[...,-1:]
-    safecdf = jnp.where(mass == 0.0, cumsum, cumsum/mass)
+    cumsum = jnp.abs(_trapcumint(ysig, xsig))
+    mass = cumsum[..., -1:]
+    safecdf = jnp.clip(jnp.where(mass <= 0, cumsum, cumsum / mass), 0, 1)
+    # safecdf = safecdf.at[..., -1:].add(1e-12)
+    # safecdf, _ = _normalize(cumsum)
+
     return safecdf, mass
 
 @jax.jit
 def _normalize(sig, scale=1):
     mass = jnp.sum(jnp.abs(sig), axis=-1, keepdims=True)
-    return sig/mass * scale, mass
+    return (sig/mass) * scale, mass
 
 
 @jax.jit
@@ -49,6 +50,9 @@ def interp_batch(x, xp, fp):
 
     # Flatten all leading batch dimensions to support N-D inputs
     x, xp, fp = map(lambda a: a.reshape(-1, a.shape[-1]), (x, xp, fp))
+
+    
+
     return _vmapinterp(x, xp, fp).reshape(batch_shape+(x.shape[-1],))
 
 

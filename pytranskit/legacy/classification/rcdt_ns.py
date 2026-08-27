@@ -143,7 +143,7 @@ class RCDT_NS:
         # If Ircdt is 3D from the new engine (1, Projections, Angles) -> squeeze and transpose:
         if Ircdt.ndim == 3:
             Ircdt = np.squeeze(Ircdt, axis=0) # Remove batch dimension if present
-        return Ircdt.T # Transpose to match the old code's layout
+        return Ircdt # Transpose to match the old code's layout
     
     def fun_rcdt_batch(self, data):
         # data: (n_samples, rows, columns)

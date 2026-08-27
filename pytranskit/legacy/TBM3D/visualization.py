@@ -8,9 +8,9 @@ import matplotlib.pyplot as plt
 import ipywidgets as widgets
 from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter, map_coordinates, binary_dilation
-from pytranskit.optrans.utils import plot_displacements2d
+from pytranskit.legacy.optrans.utils import plot_displacements2d
 import seaborn as sns
-from pytranskit.TBM3D.image_processing import gen_pdf
+from pytranskit.legacy.TBM3D.image_processing import gen_pdf
 import warnings
 # warnings.filterwarnings('ignore')
 

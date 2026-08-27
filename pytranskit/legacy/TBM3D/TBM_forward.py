@@ -3,7 +3,7 @@
 #   [1] Kundu, Shinjini, et al. "Discovery and visualization of structural biomarkers from MRI using transport-based morphometry." NeuroImage 167 (2018): 256-275.
 
 import numpy as np
-from pytranskit.TBM3D.multVOT import multVOT
+from pytranskit.legacy.TBM3D.multVOT import multVOT
 import pickle
 from scipy.io import loadmat
 from scipy.ndimage import binary_dilation

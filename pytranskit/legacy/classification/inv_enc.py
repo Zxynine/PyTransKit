@@ -5,7 +5,7 @@ import multiprocessing as mp
 import os
 import h5py
 
-from pytranskit.optrans.continuous.radoncdt import RadonCDT
+from pytranskit.legacy.optrans.continuous.radoncdt import RadonCDT
 
 eps = 1e-6
 x0_range = [-1, 1]

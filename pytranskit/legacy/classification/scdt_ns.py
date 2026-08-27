@@ -2,7 +2,7 @@
 import numpy as np
 import numpy.linalg as LA
 
-from pytranskit.optrans.continuous.scdt import SCDT
+from pytranskit.backend.transforms import Transformer
 
 class SCDT_NS:
     def __init__(self, num_classes, rm_edge = False):
@@ -140,14 +140,13 @@ class SCDT_NS:
     def calc_scdt(self, sig1, t1, s0, t0):
         # sig1: (0, columns)
         # t1: domain of sig1
-        
-        scdt = SCDT(reference=s0,x0=t0)
-        Ipos, Ineg, Imasspos, Imassneg = scdt.stransform(sig1, t1)
+        scdt = Transformer.Get_SCDT(t0, s0)
+        PLAN, MASS = scdt.Forward(t1, sig1)
         
         if self.rm_edge:
-            shat = np.concatenate((Ipos[1:-2],Ineg[1:-2]),axis=0)
+            shat = np.concatenate((PLAN[0][1:-2],PLAN[1][1:-2]),axis=0)
         else:
-            shat = np.concatenate((Ipos[:-1],Ineg[:-1]),axis=0)
+            shat = np.concatenate((PLAN[0][:-1],PLAN[1][:-1]),axis=0)
         return shat
         
     def add_trans_samples(self, scdt_features):

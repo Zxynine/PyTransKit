@@ -5,7 +5,7 @@
 import numpy as np
 from scipy.ndimage import gaussian_gradient_magnitude, map_coordinates
 from scipy.linalg import svd, orth
-from pytranskit.optrans.decomposition import PLDA
+from pytranskit.legacy.optrans.decomposition import PLDA
 
 def compVOTGradients(f1, f2, f3, I0, I1, lambd=50, gamma=0.1):
     """

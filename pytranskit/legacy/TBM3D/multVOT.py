@@ -3,11 +3,11 @@
 #   [1] Kundu, Shinjini, et al. "Discovery and visualization of structural biomarkers from MRI using transport-based morphometry." NeuroImage 167 (2018): 256-275.
 
 import numpy as np
-from pytranskit.TBM3D.VOT3D import VOT3D, update_result
+from pytranskit.legacy.TBM3D.VOT3D import VOT3D, update_result
 # from VOT3D_test import VOT3D, update_result
-from pytranskit.TBM3D.image_processing import GPExpand, GPReduce, gaussian_bf
+from pytranskit.legacy.TBM3D.image_processing import GPExpand, GPReduce, gaussian_bf
 import time
-from pytranskit.TBM3D.gradient import compVOTGradients
+from pytranskit.legacy.TBM3D.gradient import compVOTGradients
 from scipy.ndimage import convolve as convn
 from scipy.ndimage import zoom
 
