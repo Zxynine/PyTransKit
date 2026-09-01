@@ -1,10 +1,3 @@
-import numpy as np
-import jax
-import jax.numpy as jnp
-import functools # For jax.jit static methods
-from typing import NamedTuple, Tuple, Any, Callable
-import math
-
 from pytranskit.backend.transforms import *
 
 
@@ -15,16 +8,21 @@ from pytranskit.backend.transforms import *
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # This is essentially a factory pattern that wraps the transformer around whatever engine you want.
-class Transformer:
+# It is used to hold on to the reference measure so that you can focus on transforming targets.
+# This 
+class Transformer(ITransportEngine):
     def __init__(self, engine:ITransportEngine, xref=None, yref=None):
         self.Engine = engine
         self.ref_bind(xref, yref)
     
     def ref_bind(self, xref, yref):
+        """Binds the reference signal to this object. All operations will use this local reference."""
         self.xref = xref
         self.yref = yref
 
     def Forward(self, xsig, ysig):
+        if (self.xref is None or self.yref is None):
+            raise ReferenceError("The reference measure is 'None'! Ensure you call [Transformer].ref_bind(...) beforehand.")
         return self.Engine.Forward(self.xref, self.yref, xsig,ysig)
     
     def Inverse(self, state: TransportState, xnew=None):

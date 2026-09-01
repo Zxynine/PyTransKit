@@ -24,15 +24,26 @@ TODO: Make the transformer class pass args and kwargs to its wrapped classes to 
 
 class TransportState(NamedTuple):
     """ Self-contained context envelope. Contains the map and any additional data needed for reconstruction. """
-    transport_map: jnp.ndarray  # Core displacement mapping / coordinates
+    transport_map: jnp.ndarray  # Core transformed geometry
     target_mass: jnp.ndarray    # Signal mass metadata 
 
 
     
 class ITransportEngine:
-    """Abstract Base Class interface for all transport math engines."""
-    def Forward(self, xref, yref, xsig, ysig) -> TransportState: raise NotImplementedError
-    def Inverse(self, state, xref, yref): raise NotImplementedError
+    """ Transport mathematics engine. \n
+        Used to perform Forward and Inverse transforms.
+        The forward transform will produce a transport plan between the reference measure and a signal measure.
+        The inverse transform will take the transport plan and the _same_ reference to recreate the signal. 
+    """
+    
+    @staticmethod
+    def Forward(xref, yref, xsig, ysig) -> TransportState: 
+        """The forward transform operator. Produces a plan and reconstuction data between a reference and a target signal. """
+        raise NotImplementedError
+    @staticmethod
+    def Inverse(state:TransportState, xref, yref): 
+        """Computes the inverse transport transform. Takes a TransportState tuple and a reference to reproduce a signal. """
+        raise NotImplementedError
 
     @staticmethod
     @jax.jit
@@ -57,6 +68,8 @@ class ITransportEngine:
 
 
 class CDT_Engine(ITransportEngine):
+    """Cumulative Distribution Transform (CDT) Engine for non-negative 1D signals."""
+
     @staticmethod
     @jax.jit
     def Forward(xref, yref, xsig, ysig):
@@ -83,6 +96,8 @@ class CDT_Engine(ITransportEngine):
 
 
 class SCDT_Engine(ITransportEngine):
+    """Signed Cumulative Distribution Transform (SCDT) Engine for handling mixed/signed signals."""
+
     @staticmethod
     @jax.jit
     def Forward(xref, yref, xsig, ysig):
@@ -109,6 +124,8 @@ class SCDT_Engine(ITransportEngine):
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 class RadonCDT_Engine(ITransportEngine):
+    """Radon Cumulative Distribution Transform (R-CDT) Engine for 2D signals."""
+
     @staticmethod
     @jax.jit
     def Forward(xref, yref, xsig, ysig, theta=None):
