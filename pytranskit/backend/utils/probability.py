@@ -38,9 +38,14 @@ def _normalize(sig, scale=1):
     return (sig/mass) * scale, mass
 
 
+
+# It may make sense to create another function similar to this which uses "searchsorted" instead of
+# interpolation to avoid introducing variations where none were present in the original data.
+# See SCDT tutorial LDA projections between new and legacy code to see why.
 @jax.jit
 def interp_batch(x, xp, fp):
     """Evaluates 1D interpolations globally across arbitrary batches for all inputs."""
+    # Format inputs as jnp arrays
     def Converter(a): return jnp.stack(a) if isinstance(a, (list,tuple)) else jnp.asarray(a, dtype=float)
     x, xp, fp = map(Converter, (x, xp, fp))
     batch_shape  = jnp.broadcast_shapes(x.shape[:-1], xp.shape[:-1], fp.shape[:-1])
@@ -51,8 +56,7 @@ def interp_batch(x, xp, fp):
     # Flatten all leading batch dimensions to support N-D inputs
     x, xp, fp = map(lambda a: a.reshape(-1, a.shape[-1]), (x, xp, fp))
 
-    
-
+    # Return the interpolation using the fully broadcast inputs
     return _vmapinterp(x, xp, fp).reshape(batch_shape+(x.shape[-1],))
 
 

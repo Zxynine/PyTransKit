@@ -1,9 +1,9 @@
 import numpy as np
 from scipy.fftpack import dct, idct
 
-from ...legacy.utils import check_array, assert_equal_shape, signal_to_pdf, interp2d, griddata2d
+from pytranskit.legacy.utils import check_array, assert_equal_shape, signal_to_pdf, interp2d, griddata2d
 
-from pytranskit.backend.core.transforms import CDT_Engine
+from pytranskit.backend.transforms import CDT_Engine
 
 
 import jax
