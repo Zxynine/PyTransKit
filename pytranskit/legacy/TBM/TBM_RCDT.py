@@ -11,13 +11,13 @@ import multiprocessing as mp
 import matplotlib.pyplot as plt
 import numpy.linalg as LA
 
-from pytranskit.optrans.continuous.radoncdt import RadonCDT
+from pytranskit.legacy.optrans.continuous.radoncdt import RadonCDT
 from sklearn.decomposition import PCA
-from pytranskit.optrans.decomposition import PLDA, CCA
+from pytranskit.legacy.optrans.decomposition import PLDA, CCA
 
-from pytranskit.classification.utils import take_train_samples
+from pytranskit.legacy.classification.utils import take_train_samples
 from sklearn.metrics import accuracy_score, confusion_matrix
-from pytranskit.TBM.utils import plot_confusion_matrix
+from pytranskit.legacy.TBM.utils import plot_confusion_matrix
 
 eps = 1e-6
 x0_range = [0, 1]

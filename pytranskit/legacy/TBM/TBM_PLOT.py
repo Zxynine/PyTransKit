@@ -13,11 +13,11 @@ import numpy.linalg as LA
 
 import ot
 from sklearn.decomposition import PCA
-from pytranskit.optrans.decomposition import PLDA, CCA
+from pytranskit.legacy.optrans.decomposition import PLDA, CCA
 
-from pytranskit.classification.utils import take_train_samples
+from pytranskit.legacy.classification.utils import take_train_samples
 from sklearn.metrics import accuracy_score, confusion_matrix
-from pytranskit.TBM.utils import plot_confusion_matrix
+from pytranskit.legacy.TBM.utils import plot_confusion_matrix
 
 import cv2
 from skimage.filters import threshold_otsu
