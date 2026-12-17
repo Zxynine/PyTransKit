@@ -4,7 +4,7 @@ import numpy.linalg as LA
 
 from pytranskit.legacy.optrans.continuous.scdt import SCDT
 from sklearn.model_selection import train_test_split
-from pytranskit.backend.transforms import Transformer
+from pytranskit.frontend.transforms import Transformer
 
 
 class SCDT_NLS:

@@ -2,7 +2,7 @@
 import numpy as np
 import numpy.linalg as LA
 
-from pytranskit.backend.transforms import Transformer
+from pytranskit.frontend.transforms import Transformer
 
 class SCDT_NS:
     def __init__(self, num_classes, rm_edge = False):

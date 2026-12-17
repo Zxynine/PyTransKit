@@ -3,7 +3,7 @@ import numpy as np
 import numpy.linalg as LA
 import multiprocessing as mp
 
-from pytranskit.optrans.continuous.radoncdt3D import RadonCDT3D
+from pytranskit.legacy.optrans.continuous.radoncdt3D import RadonCDT3D
 
 eps = 1e-6
 x0_range = [0, 1]

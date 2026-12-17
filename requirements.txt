@@ -13,3 +13,4 @@ ipywidgets
 pandas
 seaborn
 jax
+tdqm
